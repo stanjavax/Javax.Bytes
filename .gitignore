@@ -1,6 +1,9 @@
 /*
-!/lib/
+!/.github/
 !/.gitignore
-!/build.gradle.kts
-!/settings.gradle.kts
+!/LICENSE
 !/README.md
+!/build.gradle.kts
+!/buildSrc/
+!/lib/
+!/settings.gradle.kts
