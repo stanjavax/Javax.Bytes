@@ -16,7 +16,7 @@ fun InputStream.readInt(): Int {
     for (i in 0..3) {
         val read = read()
         if (read < 0) throw EOFException()
-        result = result.or(read.and(0xff).shl(24 - i * 8))
+        result = result.shl(8).or(read)
     }
     return result
 }
