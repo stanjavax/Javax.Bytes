@@ -274,7 +274,7 @@ tasks.register<Detekt>("checkCodeQuality") {
     val gh = gh
     val version = version.toString()
     val signing = Signing(
-        group = "stanuseless",
+        group = "stanprojects",
         alias = "release",
     )
     tasks(variant = variant, version = version, maven = maven, gh = gh, signing = signing)
