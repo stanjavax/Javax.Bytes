@@ -244,14 +244,6 @@ fun taskCheckCoverage(variant: String, minimum: BigDecimal) {
     }
 }
 
-val docsTask = tasks.getByName<DokkaGenerateTask>("dokkaGeneratePublicationHtml") {
-    val dir = dokka.dokkaPublications.html.get().outputDirectory.get()
-    doLast {
-        val file = dir.eff("index.html")
-        println("Docs: ${file.absolutePath}")
-    }
-}
-
 tasks.register<Detekt>("checkCodeQuality") {
     buildUponDefaultConfig = true
     allRules = false
@@ -390,6 +382,13 @@ tasks.register<Detekt>("checkDocs") {
                 remoteUrl.set(gh.uri("tree/${dokka.dokkaPublications.html.get().moduleVersion.get()}/lib/$path"))
                 remoteLineSuffix.set("#L")
             }
+        }
+    }
+    val docsTask = tasks.getByName<DokkaGenerateTask>("dokkaGeneratePublicationHtml") {
+        val dir = dokka.dokkaPublications.html.get().outputDirectory.get()
+        doLast {
+            val file = dir.eff("index.html")
+            println("Docs: ${file.absolutePath}")
         }
     }
     tasks.register<Jar>("assemble${variant.ufc()}Javadoc") {
