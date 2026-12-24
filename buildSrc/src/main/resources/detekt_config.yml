@@ -1,0 +1,15 @@
+
+build:
+  maxIssues: 0
+
+processors:
+  active: false
+
+console-reports:
+  active: false
+
+style:
+  active: true
+  MagicNumber:
+    active: true
+    ignoreNumbers: ['-1', '0', '1', '2', '4', '8', '16', '24', '32', '64', '128', '0x00', '0xff']
