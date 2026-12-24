@@ -317,4 +317,5 @@ tasks.register<Detekt>("checkCodeQuality") {
             )
         }
     }
+    taskCheckCoverage(variant = variant, minimum = BigDecimal("0.96"))
 }
