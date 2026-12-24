@@ -12,6 +12,7 @@ import sp.kx.gradlex.check
 import sp.kx.gradlex.dir
 import sp.kx.gradlex.eff
 import sp.kx.gradlex.ufc
+import java.net.URI
 
 version = "0.3.0"
 
@@ -23,6 +24,11 @@ val maven = Maven.Artifact(
 val gh = GitHub.Repository(
     owner = "stanjavax",
     name = rootProject.name,
+)
+
+val developer = Maven.Developer(
+    name = "Stanley Wintergreen",
+    url = URI("https://github.com/kepocnhh"),
 )
 
 data class Signing(
@@ -260,5 +266,55 @@ tasks.register<Detekt>("checkCodeQuality") {
     classpath.setFrom(detektTask.classpath)
     doFirst {
         println("Analysis report: ${report.absolutePath}")
+    }
+}
+
+"release".also { variant ->
+    val maven = maven
+    val gh = gh
+    val version = version.toString()
+    val signing = Signing(
+        group = "stanuseless",
+        alias = "release",
+    )
+    tasks(variant = variant, version = version, maven = maven, gh = gh, signing = signing)
+    val developers = setOf(developer)
+    tasks.register("assemble${variant.ufc()}Pom") {
+        val target = buildDir().dir("libs").file("${maven.name(version = version)}.pom")
+        doLast {
+            val license = gh.uri("blob/$version/LICENSE")
+            val text = maven.pom(
+                version = version,
+                packaging = "jar",
+                uri = gh.uri(),
+                licenses = setOf(license),
+                scm = gh.uri(),
+                tag = version,
+                developers = developers,
+            )
+            val file = target.assemble(text = text)
+            println("POM: ${file.absolutePath}")
+        }
+    }
+    tasks.register("check${variant.ufc()}Readme") {
+        val file = rootDir.resolve("README.md")
+        val report = buildDir()
+            .dir("reports/analysis/readme")
+            .asFile("index.html")
+        doLast {
+            val key = GitHub.pages(signing.group, "src/main/res/${signing.group}_${signing.alias}.pub")
+            val expected = setOf(
+                Markdown.link(text = "GitHub", uri = gh.release(version = version)),
+                Markdown.link(text = "Maven", uri = maven.uri(version = version)),
+                Markdown.link(text = "Docs", uri = gh.pages("docs/$version")),
+                Markdown.link(text = "Key", uri = key),
+                "implementation(\"${maven.moduleName(version = version)}\")",
+                "gradle lib:assemble${variant.ufc()}Jar",
+            )
+            file.check(
+                expected = expected,
+                report = report,
+            )
+        }
     }
 }
