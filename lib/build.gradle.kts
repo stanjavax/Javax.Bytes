@@ -1,4 +1,5 @@
 import io.gitlab.arturbosch.detekt.Detekt
+import org.jetbrains.dokka.gradle.tasks.DokkaGenerateTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import sp.kx.gradlex.GitHub
@@ -41,6 +42,7 @@ repositories.mavenCentral()
 plugins {
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
     id("org.gradle.jacoco")
+    id("org.jetbrains.dokka") version "2.3.0"
     id("org.jetbrains.kotlin.jvm")
 }
 
@@ -241,6 +243,14 @@ fun taskCheckCoverage(variant: String, minimum: BigDecimal) {
     }
 }
 
+val docsTask = tasks.getByName<DokkaGenerateTask>("dokkaGeneratePublicationHtml") {
+    val dir = dokka.dokkaPublications.html.get().outputDirectory.get()
+    doLast {
+        val file = dir.eff("index.html")
+        println("Docs: ${file.absolutePath}")
+    }
+}
+
 tasks.register<Detekt>("checkCodeQuality") {
     buildUponDefaultConfig = true
     allRules = false
@@ -318,4 +328,11 @@ tasks.register<Detekt>("checkCodeQuality") {
         }
     }
     taskCheckCoverage(variant = variant, minimum = BigDecimal("0.96"))
+    tasks.register<Jar>("assemble${variant.ufc()}Javadoc") {
+        dependsOn(docsTask)
+        archiveBaseName = maven.id
+        archiveVersion = version
+        archiveClassifier = "javadoc"
+        from(docsTask.outputDirectory)
+    }
 }
