@@ -1,0 +1,7 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+$dokka.location:org.stanjavax.bytes////PointingToDeclaration/-javax.-bytes/org.stanjavax.bytes/index.html
+$dokka.location:org.stanjavax.bytes//hex/kotlin.Byte#java.util.Locale/PointingToDeclaration/-javax.-bytes/org.stanjavax.bytes/hex.html
+$dokka.location:org.stanjavax.bytes//readInt/java.io.InputStream#/PointingToDeclaration/-javax.-bytes/org.stanjavax.bytes/read-int.html
+$dokka.location:org.stanjavax.bytes//writeInt/java.io.OutputStream#kotlin.Int/PointingToDeclaration/-javax.-bytes/org.stanjavax.bytes/write-int.html
+org.stanjavax.bytes
