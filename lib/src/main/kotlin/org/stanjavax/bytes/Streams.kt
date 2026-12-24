@@ -4,6 +4,19 @@ import java.io.EOFException
 import java.io.InputStream
 import java.io.OutputStream
 
+/**
+ * Usage:
+ * ```
+ * val value: Int = 0x17181325
+ * val stream = ByteArrayOutputStream()
+ * stream.writeInt(value = value)
+ * val expected = byteArrayOf(0x17, 0x18, 0x13, 0x25)
+ * assertTrue(expected.contentEquals(stream.toByteArray()))
+ * ```
+ *
+ * @author [Stanley Wintergreen](https://github.com/kepocnhh)
+ * @since 0.3.0
+ */
 fun OutputStream.writeInt(value: Int) {
     write(value.shr(24))
     write(value.shr(16))
@@ -11,6 +24,18 @@ fun OutputStream.writeInt(value: Int) {
     write(value)
 }
 
+/**
+ * Usage:
+ * ```
+ * val bytes = byteArrayOf(0x17, 0x18, 0x13, 0x25)
+ * val stream = ByteArrayInputStream(bytes)
+ * val expected: Int = 0x17181325
+ * assertEquals(expected, stream.readInt())
+ * ```
+ *
+ * @author [Stanley Wintergreen](https://github.com/kepocnhh)
+ * @since 0.3.0
+ */
 fun InputStream.readInt(): Int {
     var result = 0
     repeat(4) {
