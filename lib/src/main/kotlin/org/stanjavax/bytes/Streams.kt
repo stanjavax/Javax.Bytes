@@ -1,6 +1,7 @@
 package org.stanjavax.bytes
 
 import java.io.OutputStream
+import java.io.InputStream
 
 fun OutputStream.writeInt(value: Int) {
     write(value.shr(24))
