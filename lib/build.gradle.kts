@@ -7,6 +7,7 @@ import sp.kx.gradlex.asFile
 import sp.kx.gradlex.assemble
 import sp.kx.gradlex.buildDir
 import sp.kx.gradlex.check
+import sp.kx.gradlex.eff
 import sp.kx.gradlex.ufc
 
 version = "0.3.0"
@@ -29,6 +30,7 @@ data class Signing(
 repositories.mavenCentral()
 
 plugins {
+    id("org.gradle.jacoco")
     id("org.jetbrains.kotlin.jvm")
 }
 
@@ -157,5 +159,39 @@ fun tasks(variant: String, version: String, maven: Maven.Artifact, gh: GitHub.Re
                 report = report,
             )
         }
+    }
+}
+
+tasks.getByName<JavaCompile>("compileTestJava") {
+    targetCompatibility = "17"
+}
+
+tasks.getByName<KotlinCompile>("compileTestKotlin") {
+    compilerOptions.jvmTarget = JvmTarget.fromTarget("17")
+}
+
+dependencies {
+    testImplementation("org.junit.jupiter:junit-jupiter-api:6.1.3")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:6.1.3")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
+}
+
+fun Test.getExecutionData(): File {
+    return buildDir()
+        .dir("jacoco")
+        .asFile("$name.exec")
+}
+
+val taskUnitTest = tasks.register<Test>("checkUnitTest") {
+    useJUnitPlatform()
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    val file = getExecutionData()
+    val report = buildDir()
+        .dir("reports/tests/$name")
+        .asFile("index.html")
+    doLast {
+        file.eff()
+        println("Tests: ${report.absolutePath}")
     }
 }
