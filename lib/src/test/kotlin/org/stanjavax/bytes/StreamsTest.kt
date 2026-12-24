@@ -2,6 +2,7 @@ package org.stanjavax.bytes
 
 import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Test
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 
 internal class StreamsTest {
@@ -12,5 +13,13 @@ internal class StreamsTest {
         dst.writeInt(value = 0x17181325)
         val actual = dst.toByteArray()
         Assertions.assertTrue(expected.contentEquals(actual))
+    }
+
+    @Test
+    fun readIntTest() {
+        val src = ByteArrayInputStream(byteArrayOf(0x17, 0x18, 0x13, 0x25))
+        val expected = 0x17181325
+        val actual = src.readInt()
+        Assertions.assertEquals(expected, actual)
     }
 }

@@ -13,10 +13,10 @@ fun OutputStream.writeInt(value: Int) {
 
 fun InputStream.readInt(): Int {
     var result = 0
-    for (i in 0..7) {
+    for (i in 0..3) {
         val read = read()
         if (read < 0) throw EOFException()
-        result = result.or(read.and(0xff).shl(16))
+        result = result.or(read.and(0xff).shl(24 - i * 8))
     }
     return result
 }
