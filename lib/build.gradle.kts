@@ -160,6 +160,7 @@ fun tasks(variant: String, version: String, maven: Maven.Artifact, gh: GitHub.Re
             )
         }
     }
+    taskCheckCoverage(variant = variant, minimum = BigDecimal("0.75"))
 }
 
 tasks.getByName<JavaCompile>("compileTestJava") {
@@ -193,5 +194,39 @@ val taskUnitTest = tasks.register<Test>("checkUnitTest") {
     doLast {
         file.eff()
         println("Tests: ${report.absolutePath}")
+    }
+}
+
+jacoco.toolVersion = "0.8.16"
+
+val taskCoverageReport = tasks.register<JacocoReport>("assembleCoverageReport") {
+    dependsOn(taskUnitTest)
+    reports {
+        csv.required = false
+        html.required = true
+        xml.required = false
+    }
+    sourceDirectories.setFrom(file("src/main/kotlin"))
+    classDirectories.setFrom(sourceSets.main.get().output.classesDirs)
+    executionData(taskUnitTest.get().getExecutionData())
+    val dir = buildDir().dir("reports/jacoco/$name/html")
+    doLast {
+        val report = dir.eff("index.html")
+        println("Coverage report: ${report.absolutePath}")
+    }
+}
+
+fun taskCheckCoverage(variant: String, minimum: BigDecimal) {
+    tasks.register<JacocoCoverageVerification>("check${variant.ufc()}Coverage") {
+        dependsOn(taskCoverageReport)
+        violationRules {
+            rule {
+                limit {
+                    this.minimum = minimum
+                }
+            }
+        }
+        classDirectories.setFrom(taskCoverageReport.get().classDirectories)
+        executionData(taskCoverageReport.get().executionData)
     }
 }
