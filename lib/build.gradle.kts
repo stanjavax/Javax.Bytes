@@ -1,4 +1,5 @@
 import io.gitlab.arturbosch.detekt.Detekt
+import org.jetbrains.dokka.gradle.engine.parameters.VisibilityModifier
 import org.jetbrains.dokka.gradle.tasks.DokkaGenerateTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
@@ -328,6 +329,39 @@ tasks.register<Detekt>("checkCodeQuality") {
         }
     }
     taskCheckCoverage(variant = variant, minimum = BigDecimal("0.96"))
+    dokka {
+        dokkaPublications.html {
+            enabled.set(true)
+            failOnWarning.set(false)
+            moduleName.set(gh.name)
+            moduleVersion.set(version)
+            offlineMode.set(false)
+            outputDirectory.set(buildDir().dir("docs/$variant"))
+            suppressInheritedMembers.set(true)
+            suppressObviousFunctions.set(true)
+        }
+        dokkaSourceSets.main {
+            apiVersion.set("2.3")
+            displayName.set(name)
+            documentedVisibilities.set(setOf(VisibilityModifier.Public))
+            enableAndroidDocumentationLink.set(false)
+            enableJdkDocumentationLink.set(true)
+            enableKotlinStdLibDocumentationLink.set(true)
+            jdkVersion.set(17)
+            languageVersion.set("2.3")
+            reportUndocumented.set(false)
+            skipDeprecated.set(false)
+            skipEmptyPackages.set(true)
+            suppress.set(false)
+            suppressGeneratedFiles.set(true)
+            val path = "src/$name/kotlin"
+            sourceLink {
+                localDirectory.set(file(path))
+                remoteUrl.set(gh.uri("tree/${dokka.dokkaPublications.html.get().moduleVersion.get()}/lib/$path"))
+                remoteLineSuffix.set("#L")
+            }
+        }
+    }
     tasks.register<Jar>("assemble${variant.ufc()}Javadoc") {
         dependsOn(docsTask)
         archiveBaseName = maven.id
