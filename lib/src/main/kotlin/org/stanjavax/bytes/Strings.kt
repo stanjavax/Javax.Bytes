@@ -10,6 +10,20 @@ private val HexDigits = charArrayOf('0', '1', '2', '3', '4', '5', '6', '7', '8',
  * assertEquals(expected, number.hex())
  * ```
  *
+ * ```
+ * val number: Byte = 0x0A
+ * val expected = "0a"
+ * assertEquals(expected, number.hex())
+ * ```
+ *
+ * ```
+ * val number: Byte = -1
+ * val expected = "ff"
+ * assertEquals(expected, number.hex())
+ * ```
+ *
+ * @receiver treated as an unsigned value
+ * @return exactly `two` lowercase hexadecimal digits with a leading zero if necessary
  * @author [Stanley Wintergreen](https://github.com/kepocnhh)
  * @since 0.3.0
  */
