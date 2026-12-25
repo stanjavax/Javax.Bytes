@@ -32,6 +32,20 @@ fun Byte.hex(): String {
     return String(charArrayOf(HexDigits[value.shr(0x04)], HexDigits[value.and(0x0f)]))
 }
 
+/**
+ * Usage:
+ * ```
+ * val bytes = byteArrayOf(0x42, 0x0A, -1)
+ * val expected = "420aff"
+ * assertEquals(expected, bytes.hex())
+ * ```
+ *
+ * @receiver each [Byte] is treated as an unsigned value
+ * @return exactly `two` lowercase hexadecimal digits per [Byte], with leading zeros if necessary, no separators
+ * @throws IllegalArgumentException if there are more than `Int.MAX_VALUE / 2` bytes
+ * @author [Stanley Wintergreen](https://github.com/kepocnhh)
+ * @since 0.3.1
+ */
 fun ByteArray.hex(): String {
     require(size <= Int.MAX_VALUE / 2)
     val dst = CharArray(size * 2)
