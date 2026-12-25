@@ -1,5 +1,7 @@
 package org.stanjavax.bytes
 
+private val HexDigits = charArrayOf('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f')
+
 /**
  * Usage:
  * ```
@@ -7,20 +9,22 @@ package org.stanjavax.bytes
  * val expected = "42"
  * assertEquals(expected, number.hex())
  * ```
- *v
+ *
  * @author [Stanley Wintergreen](https://github.com/kepocnhh)
  * @since 0.3.0
  */
 fun Byte.hex(): String {
-    return String.format("%02x", toInt().and(0xff))
+    val value = toInt().and(0xff)
+    return String(charArrayOf(HexDigits[value.shr(0x04)], HexDigits[value.and(0x0f)]))
 }
 
 fun ByteArray.hex(): String {
-    if (isEmpty()) return ""
-    val builder = StringBuilder()
-    builder.append(get(0).hex())
-    for (i in 1 until size) {
-        builder.append(get(i).hex())
+    require(size <= Int.MAX_VALUE / 2)
+    val dst = CharArray(size * 2)
+    for (i in indices) {
+        val value = get(i).toInt().and(0xff)
+        dst[i * 2] = HexDigits[value.shr(0x04)]
+        dst[i * 2 + 1] = HexDigits[value.and(0x0f)]
     }
-    return builder.toString()
+    return String(dst)
 }
