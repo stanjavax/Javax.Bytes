@@ -74,10 +74,30 @@ internal class StreamsTest {
     }
 
     @Test
-    fun readIntErrorTest() {
-        val src = ByteArrayInputStream(byteArrayOf(0x17, 0x18, 0x13))
-        Assertions.assertThrows(EOFException::class.java) {
-            src.readInt()
+    fun readIntEOFExceptionTest() {
+        repeat(4) { i ->
+            val src = MockInputStream { j ->
+                if (i == j) -1 else j
+            }
+            Assertions.assertThrows(EOFException::class.java) {
+                src.readInt()
+            }
+            Assertions.assertEquals(i, src.index)
+        }
+    }
+
+    @Test
+    fun readIntIOExceptionTest() {
+        repeat(4) { i ->
+            val expected = IOException("index: $i")
+            val src = MockInputStream { j ->
+                if (i == j) throw expected else j
+            }
+            val actual = Assertions.assertThrows(IOException::class.java) {
+                src.readInt()
+            }
+            Assertions.assertSame(expected, actual)
+            Assertions.assertEquals(i, src.index)
         }
     }
 }
