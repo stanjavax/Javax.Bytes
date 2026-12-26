@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.EOFException
+import java.io.IOException
 
 internal class StreamsTest {
     @Test
@@ -20,6 +21,23 @@ internal class StreamsTest {
             dst.writeInt(value = value)
             val actual = dst.toByteArray()
             Assertions.assertArrayEquals(expected, actual)
+        }
+    }
+
+    @Test
+    fun writeIntErrorTest() {
+        repeat(4) { i ->
+            var writes = 0
+            val expected = IOException("index: $i")
+            val dst = MockOutputStream { j, _ ->
+                writes++
+                if (i == j) throw expected
+            }
+            val actual = Assertions.assertThrows(IOException::class.java) {
+                dst.writeInt(42)
+            }
+            Assertions.assertSame(expected, actual)
+            Assertions.assertEquals(i + 1, writes)
         }
     }
 
