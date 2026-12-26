@@ -5,6 +5,8 @@ import java.io.InputStream
 import java.io.OutputStream
 
 /**
+ * Writes exactly four bytes representing [value] in big-endian order.
+ *
  * Usage:
  * ```
  * val value: Int = 0x17181325
@@ -14,6 +16,7 @@ import java.io.OutputStream
  * assertTrue(expected.contentEquals(stream.toByteArray()))
  * ```
  *
+ * @throws java.io.IOException if an I/O error occurs while writing any byte
  * @author [Stanley Wintergreen](https://github.com/kepocnhh)
  * @since 0.3.0
  */
@@ -25,6 +28,8 @@ fun OutputStream.writeInt(value: Int) {
 }
 
 /**
+ * Reads exactly four bytes representing an [Int] in big-endian order.
+ *
  * Usage:
  * ```
  * val bytes = byteArrayOf(0x17, 0x18, 0x13, 0x25)
@@ -33,6 +38,8 @@ fun OutputStream.writeInt(value: Int) {
  * assertEquals(expected, stream.readInt())
  * ```
  *
+ * @throws EOFException if the end of the stream is reached before four bytes are read
+ * @throws java.io.IOException if an I/O error occurs while reading any byte
  * @author [Stanley Wintergreen](https://github.com/kepocnhh)
  * @since 0.3.0
  */
