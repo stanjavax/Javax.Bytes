@@ -58,8 +58,8 @@ dependencies {
 
 ## Unstable
 
-`0.3.0u-SNAPSHOT`
-| [GitHub](https://github.com/stanjavax/Javax.Bytes/releases/tag/0.3.0u-SNAPSHOT)
+`0.3.1u-SNAPSHOT`
+| [GitHub](https://github.com/stanjavax/Javax.Bytes/releases/tag/0.3.1u-SNAPSHOT)
 | [Maven](https://central.sonatype.com/repository/maven-snapshots/io/github/stanjavax/Javax.Bytes/maven-metadata.xml)
 | [Key](https://stanprojects.github.io/src/main/res/stanprojects_debug.pub)
 
@@ -77,7 +77,7 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.stanjavax:Javax.Bytes:0.3.0u-SNAPSHOT")
+    implementation("io.github.stanjavax:Javax.Bytes:0.3.1u-SNAPSHOT")
 }
 ```
 
