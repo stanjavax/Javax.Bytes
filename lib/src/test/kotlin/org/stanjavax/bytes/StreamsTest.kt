@@ -27,17 +27,15 @@ internal class StreamsTest {
     @Test
     fun writeIntErrorTest() {
         repeat(4) { i ->
-            var writes = 0
             val expected = IOException("index: $i")
             val dst = MockOutputStream { j, _ ->
-                writes++
                 if (i == j) throw expected
             }
             val actual = Assertions.assertThrows(IOException::class.java) {
                 dst.writeInt(42)
             }
             Assertions.assertSame(expected, actual)
-            Assertions.assertEquals(i + 1, writes)
+            Assertions.assertEquals(i, dst.index)
         }
     }
 
