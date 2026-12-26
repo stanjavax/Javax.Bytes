@@ -41,6 +41,21 @@ internal class StreamsTest {
 
     @Test
     fun readIntTest() {
+        mapOf(
+            Int.MIN_VALUE to byteArrayOf(0x80.toByte(), 0x00, 0x00, 0x00),
+            -1 to byteArrayOf(0xff.toByte(), 0xff.toByte(), 0xff.toByte(), 0xff.toByte()),
+            0 to byteArrayOf(0x00, 0x00, 0x00, 0x00),
+            0x17181325 to byteArrayOf(0x17, 0x18, 0x13, 0x25),
+            Int.MAX_VALUE to byteArrayOf(0x7f.toByte(), 0xff.toByte(), 0xff.toByte(), 0xff.toByte()),
+        ).forEach { (expected, bytes) ->
+            val src = ByteArrayInputStream(bytes)
+            val actual = src.readInt()
+            Assertions.assertEquals(expected, actual)
+        }
+    }
+
+    @Test
+    fun readIntBoundaryTest() {
         val expected = 0x17181325
         //
         var src = ByteArrayInputStream(byteArrayOf(0x01, 0x17, 0x18, 0x13, 0x25, 0x02))
@@ -56,10 +71,6 @@ internal class StreamsTest {
         src = ByteArrayInputStream(byteArrayOf(0x17, 0x18, 0x13, 0x25, 0x02))
         Assertions.assertEquals(expected, src.readInt())
         Assertions.assertEquals(0x02, src.read())
-        //
-        src = ByteArrayInputStream(byteArrayOf(0x17, 0x18, 0x13, 0x25))
-        Assertions.assertEquals(expected, src.readInt())
-        Assertions.assertEquals(-1, src.read())
     }
 
     @Test
