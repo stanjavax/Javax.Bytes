@@ -5,6 +5,8 @@ import java.io.InputStream
 import java.io.OutputStream
 
 /**
+ * Writes exactly four bytes representing [value] in big-endian order.
+ *
  * Usage:
  * ```
  * val value: Int = 0x17181325
@@ -14,6 +16,7 @@ import java.io.OutputStream
  * assertTrue(expected.contentEquals(stream.toByteArray()))
  * ```
  *
+ * @throws java.io.IOException if an I/O error occurs while writing any byte
  * @author [Stanley Wintergreen](https://github.com/kepocnhh)
  * @since 0.3.0
  */
