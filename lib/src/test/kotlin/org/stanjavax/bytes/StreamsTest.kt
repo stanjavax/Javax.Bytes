@@ -41,10 +41,25 @@ internal class StreamsTest {
 
     @Test
     fun readIntTest() {
-        val src = ByteArrayInputStream(byteArrayOf(0x17, 0x18, 0x13, 0x25))
         val expected = 0x17181325
-        val actual = src.readInt()
-        Assertions.assertEquals(expected, actual)
+        //
+        var src = ByteArrayInputStream(byteArrayOf(0x01, 0x17, 0x18, 0x13, 0x25, 0x02))
+        Assertions.assertEquals(0x01, src.read())
+        Assertions.assertEquals(expected, src.readInt())
+        Assertions.assertEquals(0x02, src.read())
+        //
+        src = ByteArrayInputStream(byteArrayOf(0x01, 0x17, 0x18, 0x13, 0x25))
+        Assertions.assertEquals(0x01, src.read())
+        Assertions.assertEquals(expected, src.readInt())
+        Assertions.assertEquals(-1, src.read())
+        //
+        src = ByteArrayInputStream(byteArrayOf(0x17, 0x18, 0x13, 0x25, 0x02))
+        Assertions.assertEquals(expected, src.readInt())
+        Assertions.assertEquals(0x02, src.read())
+        //
+        src = ByteArrayInputStream(byteArrayOf(0x17, 0x18, 0x13, 0x25))
+        Assertions.assertEquals(expected, src.readInt())
+        Assertions.assertEquals(-1, src.read())
     }
 
     @Test
