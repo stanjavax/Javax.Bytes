@@ -9,11 +9,18 @@ import java.io.EOFException
 internal class StreamsTest {
     @Test
     fun writeIntTest() {
-        val dst = ByteArrayOutputStream()
-        val expected = byteArrayOf(0x17, 0x18, 0x13, 0x25)
-        dst.writeInt(value = 0x17181325)
-        val actual = dst.toByteArray()
-        Assertions.assertTrue(expected.contentEquals(actual))
+        mapOf(
+            Int.MIN_VALUE to byteArrayOf(0x80.toByte(), 0x00, 0x00, 0x00),
+            -1 to byteArrayOf(0xff.toByte(), 0xff.toByte(), 0xff.toByte(), 0xff.toByte()),
+            0 to byteArrayOf(0x00, 0x00, 0x00, 0x00),
+            0x17181325 to byteArrayOf(0x17, 0x18, 0x13, 0x25),
+            Int.MAX_VALUE to byteArrayOf(0x7f.toByte(), 0xff.toByte(), 0xff.toByte(), 0xff.toByte()),
+        ).forEach { (value, expected) ->
+            val dst = ByteArrayOutputStream()
+            dst.writeInt(value = value)
+            val actual = dst.toByteArray()
+            Assertions.assertArrayEquals(expected, actual)
+        }
     }
 
     @Test
