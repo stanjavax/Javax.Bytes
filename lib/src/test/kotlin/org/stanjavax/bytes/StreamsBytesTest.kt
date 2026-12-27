@@ -92,4 +92,42 @@ internal class StreamsBytesTest {
             Assertions.assertEquals(-1, src.read())
         }
     }
+
+    @Test
+    fun skipOrThrowNoSizeTest() {
+        val src = MockInputStream(
+            onRead = { _ ->
+                Assertions.fail()
+            },
+            onReadBytes = { _, _, _, _ ->
+                Assertions.fail()
+            },
+            onSkip = { _ ->
+                Assertions.fail()
+            },
+        )
+        src.skipOrThrow(size = 0)
+        Assertions.assertEquals(-1, src.index)
+    }
+
+    @Test
+    fun skipOrThrowWrongSizeTest() {
+        val src = MockInputStream(
+            onRead = { _ ->
+                Assertions.fail()
+            },
+            onReadBytes = { _, _, _, _ ->
+                Assertions.fail()
+            },
+            onSkip = { _ ->
+                Assertions.fail()
+            },
+        )
+        setOf(Int.MIN_VALUE, -2, -1).forEach { size ->
+            Assertions.assertThrows(IllegalArgumentException::class.java) {
+                src.skipOrThrow(size = size)
+            }
+            Assertions.assertEquals(-1, src.index)
+        }
+    }
 }
