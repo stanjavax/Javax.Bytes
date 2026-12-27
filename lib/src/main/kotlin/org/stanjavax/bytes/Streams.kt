@@ -108,6 +108,25 @@ fun InputStream.readLong(): Long {
     return result
 }
 
+/**
+ * Reads exactly `dst.size` bytes from [this] stream into [dst].
+ *
+ * Does not read from [this] stream if `dst.size == 0`.
+ *
+ * Usage:
+ * ```
+ * val expected = "9e6479fb2ad7749e".hexToByteArray()
+ * val stream = ByteArrayInputStream(expected)
+ * val actual = ByteArray(8)
+ * stream.readOrThrow(actual)
+ * assertTrue(expected.contentEquals(actual))
+ * ```
+ *
+ * @throws EOFException if the end of [this] stream is reached before `dst.size` bytes are read
+ * @throws java.io.IOException if an I/O error occurs while reading any byte
+ * @author [Stanley Wintergreen](https://github.com/kepocnhh)
+ * @since 0.3.4
+ */
 fun InputStream.readOrThrow(dst: ByteArray) {
     var remaining = dst.size
     while (remaining > 0) {
