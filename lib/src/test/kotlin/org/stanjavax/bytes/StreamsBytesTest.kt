@@ -3,6 +3,7 @@ package org.stanjavax.bytes
 import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Test
 import java.io.ByteArrayInputStream
+import java.io.EOFException
 
 internal class StreamsBytesTest {
     @Test
@@ -27,5 +28,27 @@ internal class StreamsBytesTest {
         src.readOrThrow(actual)
         Assertions.assertArrayEquals(expected, actual)
         Assertions.assertEquals(5, src.index)
+    }
+
+    @Test
+    fun readOrThrowEOFExceptionTest() {
+        val buffer = Mocks.bytes(0xa9, 0xc7, 0xaa, 0xe6, 0x12, 0x50, 0x39, 0xc5, 0x02, 0x6e, 0x8b, 0xc2, 0x32, 0x47, 0x08, 0x37)
+        val stream = ByteArrayInputStream(buffer)
+        val src = MockInputStream(
+            onReadBytes = { index, bytes, off, len ->
+                if (index == 3) {
+                    -1
+                } else {
+                    stream.read(bytes, off, kotlin.math.min(len, 3))
+                }
+            },
+        )
+        val actual = ByteArray(16) { index -> index.toByte() }
+        Assertions.assertThrows(EOFException::class.java) {
+            src.readOrThrow(actual)
+        }
+        val expected = Mocks.bytes(0xa9, 0xc7, 0xaa, 0xe6, 0x12, 0x50, 0x39, 0xc5, 0x02, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f)
+        Assertions.assertArrayEquals(expected, actual)
+        Assertions.assertEquals(3, src.index)
     }
 }
