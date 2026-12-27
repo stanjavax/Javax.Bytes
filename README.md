@@ -5,10 +5,10 @@ A library for converting bytes to other data types and back.
 
 ## Release
 
-`0.3.0`
-| [GitHub](https://github.com/stanjavax/Javax.Bytes/releases/tag/0.3.0)
-| [Maven](https://central.sonatype.com/artifact/io.github.stanjavax/Javax.Bytes/0.3.0)
-| [Docs](https://stanjavax.github.io/Javax.Bytes/docs/0.3.0)
+`0.3.4`
+| [GitHub](https://github.com/stanjavax/Javax.Bytes/releases/tag/0.3.4)
+| [Maven](https://central.sonatype.com/artifact/io.github.stanjavax/Javax.Bytes/0.3.4)
+| [Docs](https://stanjavax.github.io/Javax.Bytes/docs/0.3.4)
 | [Key](https://stanprojects.github.io/src/main/res/stanprojects_release.pub)
 
 ### Build
@@ -23,7 +23,7 @@ gradle lib:assembleReleaseJar
 repositories.mavenCentral()
 
 dependencies {
-    implementation("io.github.stanjavax:Javax.Bytes:0.3.0")
+    implementation("io.github.stanjavax:Javax.Bytes:0.3.4")
 }
 ```
 
@@ -58,8 +58,8 @@ dependencies {
 
 ## Unstable
 
-`0.3.0u-SNAPSHOT`
-| [GitHub](https://github.com/stanjavax/Javax.Bytes/releases/tag/0.3.0u-SNAPSHOT)
+`0.3.3u-SNAPSHOT`
+| [GitHub](https://github.com/stanjavax/Javax.Bytes/releases/tag/0.3.3u-SNAPSHOT)
 | [Maven](https://central.sonatype.com/repository/maven-snapshots/io/github/stanjavax/Javax.Bytes/maven-metadata.xml)
 | [Key](https://stanprojects.github.io/src/main/res/stanprojects_debug.pub)
 
@@ -77,7 +77,7 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.stanjavax:Javax.Bytes:0.3.0u-SNAPSHOT")
+    implementation("io.github.stanjavax:Javax.Bytes:0.3.3u-SNAPSHOT")
 }
 ```
 
