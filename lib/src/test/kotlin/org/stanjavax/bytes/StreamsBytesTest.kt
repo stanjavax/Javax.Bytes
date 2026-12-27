@@ -51,4 +51,16 @@ internal class StreamsBytesTest {
         Assertions.assertArrayEquals(expected, actual)
         Assertions.assertEquals(3, src.index)
     }
+
+    @Test
+    fun skipOrThrowTest() {
+        val buffer = Mocks.bytes(0xce, 0xc7, 0xe7, 0xfc, 0x73, 0x39, 0xf5, 0xf6)
+        val src = ByteArrayInputStream(buffer)
+        src.skipOrThrow(size = 3)
+        Assertions.assertEquals(0xfc, src.read())
+        src.skipOrThrow(size = 1)
+        Assertions.assertEquals(0x39, src.read())
+        src.skipOrThrow(size = 2)
+        Assertions.assertEquals(-1, src.read())
+    }
 }
