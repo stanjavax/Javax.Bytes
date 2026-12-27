@@ -63,3 +63,13 @@ fun OutputStream.writeLong(value: Long) {
     write(value.shr(8).toInt())
     write(value.toInt())
 }
+
+fun InputStream.readLong(): Long {
+    var result = 0L
+    repeat(8) {
+        val read = read()
+        if (read < 0) throw EOFException()
+        result = result.shl(8).or(read.toLong())
+    }
+    return result
+}
