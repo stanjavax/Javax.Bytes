@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.EOFException
-import java.io.IOException
 
 internal class StreamsLongTest {
     @Test
@@ -27,11 +26,11 @@ internal class StreamsLongTest {
     @Test
     fun writeLongErrorTest() {
         repeat(8) { i ->
-            val expected = IOException("index: $i")
+            val expected = MockException("index: $i")
             val dst = MockOutputStream { j, _ ->
                 if (i == j) throw expected
             }
-            val actual = Assertions.assertThrows(IOException::class.java) {
+            val actual = Assertions.assertThrows(MockException::class.java) {
                 dst.writeLong(42)
             }
             Assertions.assertSame(expected, actual)
@@ -87,15 +86,15 @@ internal class StreamsLongTest {
     }
 
     @Test
-    fun readLongIOExceptionTest() {
+    fun readLongAnyExceptionTest() {
         repeat(8) { i ->
-            val expected = IOException("index: $i")
+            val expected = MockException("index: $i")
             val src = MockInputStream(
                 onRead = { j ->
                     if (i == j) throw expected else j
                 },
             )
-            val actual = Assertions.assertThrows(IOException::class.java) {
+            val actual = Assertions.assertThrows(MockException::class.java) {
                 src.readLong()
             }
             Assertions.assertSame(expected, actual)

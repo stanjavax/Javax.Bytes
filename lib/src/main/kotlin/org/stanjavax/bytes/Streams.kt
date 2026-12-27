@@ -16,7 +16,6 @@ import java.io.OutputStream
  * assertTrue(expected.contentEquals(stream.toByteArray()))
  * ```
  *
- * @throws java.io.IOException if an I/O error occurs while writing any byte
  * @author [Stanley Wintergreen](https://github.com/kepocnhh)
  * @since 0.3.0
  */
@@ -40,7 +39,6 @@ fun OutputStream.writeInt(value: Int) {
  * ```
  *
  * @throws EOFException if the end of the stream is reached before four bytes are read
- * @throws java.io.IOException if an I/O error occurs while reading any byte
  * @author [Stanley Wintergreen](https://github.com/kepocnhh)
  * @since 0.3.0
  */
@@ -66,7 +64,6 @@ fun InputStream.readInt(): Int {
  * assertTrue(expected.contentEquals(stream.toByteArray()))
  * ```
  *
- * @throws java.io.IOException if an I/O error occurs while writing any byte
  * @author [Stanley Wintergreen](https://github.com/kepocnhh)
  * @since 0.3.3
  */
@@ -94,7 +91,6 @@ fun OutputStream.writeLong(value: Long) {
  * ```
  *
  * @throws EOFException if the end of the stream is reached before eight bytes are read
- * @throws java.io.IOException if an I/O error occurs while reading any byte
  * @author [Stanley Wintergreen](https://github.com/kepocnhh)
  * @since 0.3.3
  */
@@ -113,6 +109,8 @@ fun InputStream.readLong(): Long {
  *
  * Does not read from [this] stream if `dst.size == 0`.
  *
+ * The state of [this] and [dst] is unspecified if reading fails.
+ *
  * Usage:
  * ```
  * val expected = "9e6479fb2ad7749e".hexToByteArray()
@@ -123,7 +121,6 @@ fun InputStream.readLong(): Long {
  * ```
  *
  * @throws EOFException if the end of [this] stream is reached before `dst.size` bytes are read
- * @throws java.io.IOException if an I/O error occurs while reading any byte
  * @author [Stanley Wintergreen](https://github.com/kepocnhh)
  * @since 0.3.4
  */
@@ -136,6 +133,25 @@ fun InputStream.readOrThrow(dst: ByteArray) {
     }
 }
 
+/**
+ * Skips exactly [size] bytes from [this] stream.
+ *
+ * Does not read or skip any byte if `size == 0`.
+ *
+ * The state of [this] is unspecified if skipping fails.
+ *
+ * Usage:
+ * ```
+ * val stream = ByteArrayInputStream("009eb7469f16735e".hexToByteArray())
+ * stream.skipOrThrow(4)
+ * assertTrue("9f16735e".hexToByteArray().contentEquals(stream.readBytes()))
+ * ```
+ *
+ * @throws EOFException if the end of [this] stream is reached before [size] bytes are skipped
+ * @throws IllegalArgumentException if [size] is negative
+ * @author [Stanley Wintergreen](https://github.com/kepocnhh)
+ * @since 0.3.4
+ */
 fun InputStream.skipOrThrow(size: Int) {
     require(size >= 0)
     var remaining = size.toLong()

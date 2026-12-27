@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.EOFException
-import java.io.IOException
 
 internal class StreamsIntTest {
     @Test
@@ -27,11 +26,11 @@ internal class StreamsIntTest {
     @Test
     fun writeIntErrorTest() {
         repeat(4) { i ->
-            val expected = IOException("index: $i")
+            val expected = MockException("index: $i")
             val dst = MockOutputStream { j, _ ->
                 if (i == j) throw expected
             }
-            val actual = Assertions.assertThrows(IOException::class.java) {
+            val actual = Assertions.assertThrows(MockException::class.java) {
                 dst.writeInt(42)
             }
             Assertions.assertSame(expected, actual)
@@ -66,7 +65,7 @@ internal class StreamsIntTest {
         Assertions.assertEquals(0x04de8ea9, src.readInt())
         Assertions.assertEquals(-1, src.read())
         //
-        src = ByteArrayInputStream(Mocks.bytes(0x04, 0xed, 0xec, 0xea, 0x02))
+        src = ByteArrayInputStream(Mocks.bytes(0x05, 0xed, 0xec, 0xea, 0x02))
         Assertions.assertEquals(0x05edecea, src.readInt())
         Assertions.assertEquals(0x02, src.read())
     }
@@ -87,15 +86,15 @@ internal class StreamsIntTest {
     }
 
     @Test
-    fun readIntIOExceptionTest() {
+    fun readIntAnyExceptionTest() {
         repeat(4) { i ->
-            val expected = IOException("index: $i")
+            val expected = MockException("index: $i")
             val src = MockInputStream(
                 onRead = { j ->
                     if (i == j) throw expected else j
                 },
             )
-            val actual = Assertions.assertThrows(IOException::class.java) {
+            val actual = Assertions.assertThrows(MockException::class.java) {
                 src.readInt()
             }
             Assertions.assertSame(expected, actual)
