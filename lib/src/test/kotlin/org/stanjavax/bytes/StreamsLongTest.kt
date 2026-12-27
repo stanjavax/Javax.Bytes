@@ -74,9 +74,11 @@ internal class StreamsLongTest {
     @Test
     fun readLongEOFExceptionTest() {
         repeat(8) { i ->
-            val src = MockInputStream { j ->
-                if (i == j) -1 else j
-            }
+            val src = MockInputStream(
+                onRead = { j ->
+                    if (i == j) -1 else j
+                },
+            )
             Assertions.assertThrows(EOFException::class.java) {
                 src.readLong()
             }
@@ -88,9 +90,11 @@ internal class StreamsLongTest {
     fun readLongIOExceptionTest() {
         repeat(8) { i ->
             val expected = IOException("index: $i")
-            val src = MockInputStream { j ->
-                if (i == j) throw expected else j
-            }
+            val src = MockInputStream(
+                onRead = { j ->
+                    if (i == j) throw expected else j
+                },
+            )
             val actual = Assertions.assertThrows(IOException::class.java) {
                 src.readLong()
             }
