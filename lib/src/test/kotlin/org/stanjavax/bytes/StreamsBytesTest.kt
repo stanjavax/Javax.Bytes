@@ -63,4 +63,14 @@ internal class StreamsBytesTest {
         src.skipOrThrow(size = 2)
         Assertions.assertEquals(-1, src.read())
     }
+
+    @Test
+    fun skipOrThrowEOFExceptionTest() {
+        repeat(4) { size ->
+            val src = ByteArrayInputStream(ByteArray(size))
+            Assertions.assertThrows(EOFException::class.java) {
+                src.skipOrThrow(size = size + 1)
+            }
+        }
+    }
 }
