@@ -53,6 +53,31 @@ internal class StreamsBytesTest {
     }
 
     @Test
+    fun readOrThrowBoundaryTest() {
+        var src = ByteArrayInputStream(Mocks.bytes(0x3a, 0x85, 0x41, 0x4e, 0xa1))
+        Assertions.assertEquals(0x3a, src.read())
+        var actual = ByteArray(3) { it.toByte() }
+        src.readOrThrow(actual)
+        Assertions.assertArrayEquals(Mocks.bytes(0x85, 0x41, 0x4e), actual)
+        Assertions.assertEquals(0xa1, src.read())
+        Assertions.assertEquals(-1, src.read())
+        //
+        src = ByteArrayInputStream(Mocks.bytes(0x29, 0xa1, 0x34, 0xff))
+        Assertions.assertEquals(0x29, src.read())
+        actual = ByteArray(3) { it.toByte() }
+        src.readOrThrow(actual)
+        Assertions.assertArrayEquals(Mocks.bytes(0xa1, 0x34, 0xff), actual)
+        Assertions.assertEquals(-1, src.read())
+        //
+        src = ByteArrayInputStream(Mocks.bytes(0x50, 0x9a, 0x07, 0xcd))
+        actual = ByteArray(3) { it.toByte() }
+        src.readOrThrow(actual)
+        Assertions.assertArrayEquals(Mocks.bytes(0x50, 0x9a, 0x07), actual)
+        Assertions.assertEquals(0xcd, src.read())
+        Assertions.assertEquals(-1, src.read())
+    }
+
+    @Test
     fun skipOrThrowTest() {
         val buffer = Mocks.bytes(0xce, 0xc7, 0xe7, 0xfc, 0x73, 0x39, 0xf5, 0xf6)
         val src = ByteArrayInputStream(buffer)
