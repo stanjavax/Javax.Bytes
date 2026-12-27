@@ -16,7 +16,7 @@ import sp.kx.gradlex.eff
 import sp.kx.gradlex.ufc
 import java.net.URI
 
-version = "0.3.3"
+version = "0.3.4"
 
 val maven = Maven.Artifact(
     group = "io.github.stanjavax",
