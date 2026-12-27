@@ -107,3 +107,12 @@ fun InputStream.readLong(): Long {
     }
     return result
 }
+
+fun InputStream.readBytesTo(dst: ByteArray) {
+    var remaining = dst.size
+    while (remaining > 0) {
+        val read = read(dst, dst.size - remaining, remaining)
+        if (read < 0) throw EOFException()
+        remaining -= read
+    }
+}
