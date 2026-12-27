@@ -73,4 +73,23 @@ internal class StreamsBytesTest {
             }
         }
     }
+
+    @Test
+    fun skipOrThrowPartsTest() {
+        val buffer = Mocks.bytes(0xb0, 0xfc, 0x59, 0x7c, 0x07, 0xbb, 0x46, 0x5f, 0x23, 0x0f, 0x38, 0x3d, 0x49, 0x23, 0x00, 0xdb)
+        setOf(0L, 1L, 2L, 4L).forEach { limit ->
+            val stream = ByteArrayInputStream(buffer)
+            val src = MockInputStream(
+                onRead = { _ ->
+                    stream.read()
+                },
+                onSkip = { size ->
+                    stream.skip(kotlin.math.min(size, limit))
+                },
+            )
+            src.skipOrThrow(size = 15)
+            Assertions.assertEquals(0xdb, src.read())
+            Assertions.assertEquals(-1, src.read())
+        }
+    }
 }
