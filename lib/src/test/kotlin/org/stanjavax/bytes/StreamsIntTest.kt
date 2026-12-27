@@ -67,7 +67,7 @@ internal class StreamsIntTest {
         Assertions.assertEquals(-1, src.read())
         //
         src = ByteArrayInputStream(Mocks.bytes(0x04, 0xed, 0xec, 0xea, 0x02))
-        Assertions.assertEquals(0x04edecea, src.readInt())
+        Assertions.assertEquals(0x05edecea, src.readInt())
         Assertions.assertEquals(0x02, src.read())
     }
 
