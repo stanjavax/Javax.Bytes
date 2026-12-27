@@ -8,31 +8,31 @@ import java.io.EOFException
 internal class StreamsBytesTest {
     @Test
     fun readOrThrowTest() {
-        val expected = Mocks.bytes(0xcd, 0x44, 0x53, 0xbc, 0xa0, 0x3d, 0xb4, 0xec, 0x59, 0xe3, 0x99, 0xd2, 0x64, 0xab, 0x51, 0x66)
+        val expected = Mocks.bytes(0xcd, 0x44, 0x53, 0xbc, 0xa0, 0x3d, 0xb4, 0xec, 0x59, 0xe3)
         val src = ByteArrayInputStream(expected)
-        val actual = ByteArray(16)
+        val actual = ByteArray(10)
         src.readOrThrow(actual)
         Assertions.assertArrayEquals(expected, actual)
     }
 
     @Test
     fun readOrThrowPartsTest() {
-        val expected = Mocks.bytes(0x87, 0x84, 0x74, 0x4a, 0x48, 0x25, 0x82, 0xf3, 0x61, 0x1c, 0xa5, 0x7e, 0x19, 0x28, 0x9e, 0xd2)
+        val expected = Mocks.bytes(0x87, 0x84, 0x74, 0x4a, 0x48, 0x25, 0x82, 0xf3, 0x61, 0x1c)
         val stream = ByteArrayInputStream(expected)
         val src = MockInputStream(
             onReadBytes = { _, bytes, off, len ->
                 stream.read(bytes, off, kotlin.math.min(len, 3))
             },
         )
-        val actual = ByteArray(16)
+        val actual = ByteArray(10)
         src.readOrThrow(actual)
         Assertions.assertArrayEquals(expected, actual)
-        Assertions.assertEquals(5, src.index)
+        Assertions.assertEquals(3, src.index)
     }
 
     @Test
     fun readOrThrowEOFExceptionTest() {
-        val buffer = Mocks.bytes(0xa9, 0xc7, 0xaa, 0xe6, 0x12, 0x50, 0x39, 0xc5, 0x02, 0x6e, 0x8b, 0xc2, 0x32, 0x47, 0x08, 0x37)
+        val buffer = Mocks.bytes(0xa9, 0xc7, 0xaa, 0xe6, 0x12, 0x50, 0x39, 0xc5, 0x02, 0x6e)
         val stream = ByteArrayInputStream(buffer)
         val src = MockInputStream(
             onReadBytes = { index, bytes, off, len ->
@@ -43,11 +43,11 @@ internal class StreamsBytesTest {
                 }
             },
         )
-        val actual = ByteArray(16) { index -> index.toByte() }
+        val actual = ByteArray(10) { index -> index.toByte() }
         Assertions.assertThrows(EOFException::class.java) {
             src.readOrThrow(actual)
         }
-        val expected = Mocks.bytes(0xa9, 0xc7, 0xaa, 0xe6, 0x12, 0x50, 0x39, 0xc5, 0x02, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f)
+        val expected = Mocks.bytes(0xa9, 0xc7, 0xaa, 0xe6, 0x12, 0x50, 0x39, 0xc5, 0x02, 0x09)
         Assertions.assertArrayEquals(expected, actual)
         Assertions.assertEquals(3, src.index)
     }
@@ -122,7 +122,7 @@ internal class StreamsBytesTest {
 
     @Test
     fun skipOrThrowPartsTest() {
-        val buffer = Mocks.bytes(0xb0, 0xfc, 0x59, 0x7c, 0x07, 0xbb, 0x46, 0x5f, 0x23, 0x0f, 0x38, 0x3d, 0x49, 0x23, 0x00, 0xdb)
+        val buffer = Mocks.bytes(0xb0, 0xfc, 0x59, 0x7c, 0x07, 0xbb, 0x46, 0x5f, 0x00, 0xdb)
         setOf(0L, 1L, 2L, 4L).forEach { limit ->
             val stream = ByteArrayInputStream(buffer)
             val src = MockInputStream(
@@ -133,7 +133,7 @@ internal class StreamsBytesTest {
                     stream.skip(kotlin.math.min(size, limit))
                 },
             )
-            src.skipOrThrow(size = 15)
+            src.skipOrThrow(size = 9)
             Assertions.assertEquals(0xdb, src.read())
             Assertions.assertEquals(-1, src.read())
         }
