@@ -78,6 +78,23 @@ internal class StreamsBytesTest {
     }
 
     @Test
+    fun readOrThrowNoSizeTest() {
+        val src = MockInputStream(
+            onRead = { _ ->
+                Assertions.fail()
+            },
+            onReadBytes = { _, _, _, _ ->
+                Assertions.fail()
+            },
+            onSkip = { _ ->
+                Assertions.fail()
+            },
+        )
+        src.readOrThrow(ByteArray(0))
+        Assertions.assertEquals(-1, src.index)
+    }
+
+    @Test
     fun skipOrThrowTest() {
         val buffer = Mocks.bytes(0xce, 0xc7, 0xe7, 0xfc, 0x73, 0x39, 0xf5, 0xf6)
         val src = ByteArrayInputStream(buffer)
