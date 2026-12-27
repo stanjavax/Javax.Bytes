@@ -53,6 +53,22 @@ fun InputStream.readInt(): Int {
     return result
 }
 
+/**
+ * Writes exactly eight bytes representing [value] in big-endian order.
+ *
+ * Usage:
+ * ```
+ * val value: Long = 0x01763842eceb5ada
+ * val stream = ByteArrayOutputStream()
+ * stream.writeLong(value = value)
+ * val expected = "01763842eceb5ada".hexToByteArray()
+ * assertTrue(expected.contentEquals(stream.toByteArray()))
+ * ```
+ *
+ * @throws java.io.IOException if an I/O error occurs while writing any byte
+ * @author [Stanley Wintergreen](https://github.com/kepocnhh)
+ * @since 0.3.3
+ */
 fun OutputStream.writeLong(value: Long) {
     write(value.shr(56).toInt())
     write(value.shr(48).toInt())
@@ -64,6 +80,22 @@ fun OutputStream.writeLong(value: Long) {
     write(value.toInt())
 }
 
+/**
+ * Reads exactly eight bytes representing a [Long] in big-endian order.
+ *
+ * Usage:
+ * ```
+ * val bytes = "02ba109d24241fe2".hexToByteArray()
+ * val stream = ByteArrayInputStream(bytes)
+ * val expected: Long = 0x02ba109d24241fe2
+ * assertEquals(expected, stream.readLong())
+ * ```
+ *
+ * @throws EOFException if the end of the stream is reached before eight bytes are read
+ * @throws java.io.IOException if an I/O error occurs while reading any byte
+ * @author [Stanley Wintergreen](https://github.com/kepocnhh)
+ * @since 0.3.3
+ */
 fun InputStream.readLong(): Long {
     var result = 0L
     repeat(8) {
