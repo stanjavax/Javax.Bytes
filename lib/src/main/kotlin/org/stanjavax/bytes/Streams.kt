@@ -52,3 +52,14 @@ fun InputStream.readInt(): Int {
     }
     return result
 }
+
+fun OutputStream.writeLong(value: Long) {
+    write(value.shr(56).toInt())
+    write(value.shr(48).toInt())
+    write(value.shr(40).toInt())
+    write(value.shr(32).toInt())
+    write(value.shr(24).toInt())
+    write(value.shr(16).toInt())
+    write(value.shr(8).toInt())
+    write(value.toInt())
+}
