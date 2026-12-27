@@ -1,0 +1,12 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+$dokka.location:org.stanjavax.bytes////PointingToDeclaration/-javax.-bytes/org.stanjavax.bytes/index.html
+$dokka.location:org.stanjavax.bytes//hex/kotlin.Byte#/PointingToDeclaration/-javax.-bytes/org.stanjavax.bytes/hex.html
+$dokka.location:org.stanjavax.bytes//hex/kotlin.ByteArray#/PointingToDeclaration/-javax.-bytes/org.stanjavax.bytes/hex.html
+$dokka.location:org.stanjavax.bytes//readInt/java.io.InputStream#/PointingToDeclaration/-javax.-bytes/org.stanjavax.bytes/read-int.html
+$dokka.location:org.stanjavax.bytes//readLong/java.io.InputStream#/PointingToDeclaration/-javax.-bytes/org.stanjavax.bytes/read-long.html
+$dokka.location:org.stanjavax.bytes//readOrThrow/java.io.InputStream#kotlin.ByteArray/PointingToDeclaration/-javax.-bytes/org.stanjavax.bytes/read-or-throw.html
+$dokka.location:org.stanjavax.bytes//skipOrThrow/java.io.InputStream#kotlin.Int/PointingToDeclaration/-javax.-bytes/org.stanjavax.bytes/skip-or-throw.html
+$dokka.location:org.stanjavax.bytes//writeInt/java.io.OutputStream#kotlin.Int/PointingToDeclaration/-javax.-bytes/org.stanjavax.bytes/write-int.html
+$dokka.location:org.stanjavax.bytes//writeLong/java.io.OutputStream#kotlin.Long/PointingToDeclaration/-javax.-bytes/org.stanjavax.bytes/write-long.html
+org.stanjavax.bytes
