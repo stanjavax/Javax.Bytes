@@ -20,6 +20,7 @@ import java.io.OutputStream
  * @author [Stanley Wintergreen](https://github.com/kepocnhh)
  * @since 0.3.0
  */
+@Suppress("MagicNumber")
 fun OutputStream.writeInt(value: Int) {
     write(value.shr(24))
     write(value.shr(16))
@@ -69,6 +70,7 @@ fun InputStream.readInt(): Int {
  * @author [Stanley Wintergreen](https://github.com/kepocnhh)
  * @since 0.3.3
  */
+@Suppress("MagicNumber")
 fun OutputStream.writeLong(value: Long) {
     write(value.shr(56).toInt())
     write(value.shr(48).toInt())
